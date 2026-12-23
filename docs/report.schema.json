@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skilltrail scan report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "version",
+    "status",
+    "skills",
+    "files",
+    "media_files",
+    "findings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "clean",
+        "review",
+        "incomplete"
+      ]
+    },
+    "skills": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "media_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "path",
+          "line",
+          "title",
+          "advice"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ST[0-9]{3}$"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "advice": {
+            "type": "string"
+          },
+          "encoding": {
+            "const": "base64"
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "message"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "clean"
+        },
+        "findings": {
+          "maxItems": 0
+        },
+        "errors": {
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "review"
+        },
+        "findings": {
+          "minItems": 1
+        },
+        "errors": {
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "incomplete"
+        },
+        "errors": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

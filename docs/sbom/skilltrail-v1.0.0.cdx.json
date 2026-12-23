@@ -1,0 +1,156 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "skilltrail",
+      "name": "skilltrail",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/github.com/sbabicz-labs/skilltrail@v1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "stdlib",
+      "name": "Go standard library",
+      "version": "1.27.5",
+      "purl": "pkg:golang/stdlib@1.27.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-darwin-amd64",
+      "name": "skilltrail-darwin-amd64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c9fcb14d55693b5155cb8591e46827f7f395b8c4c2905c27bc674fb937256a6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-darwin-arm64",
+      "name": "skilltrail-darwin-arm64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "190d1272e570d1825d3584e532cdc3f1be5bd7319d9ece082f85538fef1cf516"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-linux-amd64",
+      "name": "skilltrail-linux-amd64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "630445e0b0cf6ec39792821187ce5ed5fbf1243f147f29e34d34c24e723d4c70"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-linux-arm64",
+      "name": "skilltrail-linux-arm64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa6d8919756e6e27fb6834fba0a8b218582d36703fce2f697d38f532d8b48739"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-windows-amd64.exe",
+      "name": "skilltrail-windows-amd64.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3ac17e52162201e33b0d815479ed577303dc28c67617edafa0454e5fde094bbf"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "skilltrail-windows-arm64.exe",
+      "name": "skilltrail-windows-arm64.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ff7bd0085248e246342e6040f780205e40f292e5eee0bb378805fcef1a551db"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "skilltrail",
+      "dependsOn": [
+        "skilltrail-darwin-amd64",
+        "skilltrail-darwin-arm64",
+        "skilltrail-linux-amd64",
+        "skilltrail-linux-arm64",
+        "skilltrail-windows-amd64.exe",
+        "skilltrail-windows-arm64.exe"
+      ]
+    },
+    {
+      "ref": "skilltrail-darwin-amd64",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "skilltrail-darwin-arm64",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "skilltrail-linux-amd64",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "skilltrail-linux-arm64",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "skilltrail-windows-amd64.exe",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "skilltrail-windows-arm64.exe",
+      "dependsOn": [
+        "stdlib"
+      ]
+    },
+    {
+      "ref": "stdlib",
+      "dependsOn": []
+    }
+  ]
+}

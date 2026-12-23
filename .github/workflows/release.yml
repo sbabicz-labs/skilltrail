@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Stage and check the release draft
+    if: github.repository == 'sbabicz-labs/skilltrail' && github.ref == 'refs/heads/main'
+    runs-on: nscloud-ubuntu-24.04-amd64-1x2
+    timeout-minutes: 20
+    permissions:
+      contents: write  # Only the final step receives a token to create a draft.
+    steps:
+      - name: Require the selected commit to be the tip of main
+        run: |
+          git init -q .
+          git fetch -q --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/heads/main
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Test, rebuild and verify the release against the checked-in SBOM
+        run: |
+          scripts/build.sh
+          tag=$(dist/skilltrail-linux-amd64 --version | cut -d ' ' -f2)
+          bom="skilltrail-$tag.cdx.json"
+          cmp "dist/$bom" "docs/sbom/$bom"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Attach every asset to a draft and compare GitHub digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tags=$(git ls-remote --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/tags/$TAG")
+          test -z "$tags"
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --draft \
+            --target "$GITHUB_SHA" --title "skilltrail $TAG" --notes-file "docs/releases/$TAG.md"
+          id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" > "$RUNNER_TEMP/draft.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" \
+            '.draft and .tag_name == $tag and .target_commitish == $sha and all(.assets[]; .state == "uploaded")' \
+            "$RUNNER_TEMP/draft.json"
+          jq -r '.assets[] | (.digest | ltrimstr("sha256:")) + "  " + .name' "$RUNNER_TEMP/draft.json" \
+            | sort > "$RUNNER_TEMP/uploaded"
+          (cd dist && sha256sum * | sort) | diff -u - "$RUNNER_TEMP/uploaded"

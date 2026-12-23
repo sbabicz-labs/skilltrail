@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skilltrail"
+  short_description: "Review local agent skills before installing them"
+  default_prompt: "Use $skilltrail to scan a local skill and explain the findings without running the skill."
