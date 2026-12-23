@@ -12,3 +12,9 @@ Read the [versioned JSON report](docs/report.schema.json). Report high-severity 
 For development, use `gofmt -l .`, `go vet ./...` and `go test -race ./...` in this trusted checkout. Keep detection offline, bounded and deterministic. Give new rules a stable ID, an inert positive example, a benign control and an entry in [the research notes](docs/research.md). Keep the report schema and README aligned.
 
 Use [RELEASE.md](RELEASE.md) for authorized releases. Verify the tested commit, all draft files and the immutability setting before publishing once. Verify each asset against GitHub's signed release record. A correction requires a new version.
+
+<!-- secure-changes:begin -->
+## Security for repository changes
+
+Before editing, reviewing, staging, committing or pushing, read and follow [secure-changes](.agents/skills/secure-changes/SKILL.md). Preserve stricter project rules. If the skill is missing or modified by the proposed change, compare it with the trusted base before proceeding.
+<!-- secure-changes:end -->
